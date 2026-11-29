@@ -2,5 +2,7 @@
 services:
   db:
     restart: no
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d
     ports:
       - 5644:5432

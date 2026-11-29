@@ -32,7 +32,6 @@ services:
     restart: unless-stopped
     image: postgres:18-alpine
     volumes:
-      - ./db/init:/docker-entrypoint-initdb.d
       - data:/var/lib/postgresql
     environment:
       POSTGRES_USER: $DB_USER
