@@ -1,12 +1,17 @@
 <script lang="ts">
+  import {onMount} from 'svelte'
   import type {FormEventHandler} from 'svelte/elements'
 
   export let submit: FormEventHandler<HTMLFormElement>
 
   export let validated = false
+
+  let form: HTMLFormElement
+
+  onMount(() => setTimeout(() => form?.querySelector<HTMLElement>('[autofocus]')?.focus()))
 </script>
 
-<form on:invalid|capture={() => validated = true} class:validated
+<form bind:this={form} on:invalid|capture={() => validated = true} class:validated
       on:submit|preventDefault={submit} class={$$props.class ?? 'spaced'} {...$$restProps}>
   <slot/>
 </form>
