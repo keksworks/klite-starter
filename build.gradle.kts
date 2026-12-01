@@ -20,7 +20,7 @@ dependencies {
   implementation(klite("oauth"))
   implementation(klite("email"))
   implementation(klite("slf4j"))
-  implementation("org.postgresql:postgresql:42.7.14")
+  implementation("org.postgresql:postgresql:42.7.15")
 
   testImplementation(klite("jdbc-test"))
   testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
