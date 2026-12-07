@@ -64,6 +64,12 @@ describe('jsErrorHandler', () => {
     expect(post).toHaveBeenCalled()
   })
 
+  it('ignores masked cross-origin script errors', () => {
+    jsErrorHandler('Script error.', '', 0, 0)
+    expect(alert).not.toHaveBeenCalled()
+    expect(post).not.toHaveBeenCalled()
+  })
+
   it('does not alert on unhandled rejections from browser-injected scripts', () => {
     const error = new Error('SharingLinkExtractorJS.viewportDominantIFrameHandle')
     const promise = Promise.reject(error)
