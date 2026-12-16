@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-  fun klite(module: String) = "com.github.keksworks.klite:klite-$module:2.1.4"
+  fun klite(module: String) = "com.github.keksworks.klite:klite-$module:2.1.6"
   implementation(klite("server"))
   implementation(klite("json"))
   implementation(klite("i18n"))
@@ -27,7 +27,7 @@ dependencies {
   testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.0.3")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
   testImplementation("ch.tutteli.atrium:atrium-fluent:1.3.0")
-  testImplementation("io.mockk:mockk:1.14.12")
+  testImplementation("io.mockk:mockk:1.14.13")
 }
 
 java {
