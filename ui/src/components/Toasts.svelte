@@ -2,12 +2,19 @@
   import Icon from 'src/icons/Icon.svelte'
   import {hideToast, toastStore, ToastType} from 'src/stores/toasts'
   import {fly} from 'svelte/transition'
+
+  const backgrounds: Record<ToastType, string> = {
+    [ToastType.SUCCESS]: 'bg-success-100',
+    [ToastType.WARNING]: 'bg-warning-100',
+    [ToastType.ERROR]: 'bg-danger-100',
+    [ToastType.INFO]: 'bg-primary-100',
+  }
 </script>
 
-<div class="fixed z-50 inset-0 flex items-start pointer-events-none p-6" aria-live="assertive">
-  <div class="w-full flex flex-col items-end space-y-4">
+<div class="fixed z-50 inset-0 flex items-end pointer-events-none p-6" aria-live="assertive">
+  <div class="toasts w-full flex flex-col items-end space-y-4">
     {#each $toastStore as toast}
-      <div class="toast max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black/10 overflow-hidden" transition:fly={{y: -100}}>
+      <div class="toast max-w-sm w-full {backgrounds[toast.type]} shadow-lg rounded-lg pointer-events-auto ring-1 ring-black/10 overflow-hidden" transition:fly={{y: 100}}>
         <div class="p-4">
           <div class="flex items-start">
             <div class="shrink-0">
