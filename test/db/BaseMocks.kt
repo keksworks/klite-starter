@@ -7,7 +7,7 @@ import io.mockk.mockk
 import klite.Config
 import klite.DependencyInjectingRegistry
 import klite.HttpExchange
-import klite.StatusCode.Companion.Found
+import klite.StatusCode.Found
 import klite.StatusCodeException
 import klite.email.EmailSender
 import users.UserRepository

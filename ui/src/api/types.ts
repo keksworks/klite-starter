@@ -1,14 +1,14 @@
 
+// class auth.EmailRequest
+export interface EmailRequest {email: Email}
 // class auth.EmailCodeRequest
-export interface EmailCodeRequest {code: string; email: Email}
+export interface EmailCodeRequest {email: Email; code: string}
 // class users.Role
 export enum Role {ADMIN = 'ADMIN', USER = 'USER'}
 // class users.User
-export interface User {avatarUrl?: URI; email: Email; firstName: string; id: Id<User>; lang: string; lastLoginAt?: Instant; lastName: string; name: string; refreshToken?: string; role: Role; updatedAt?: Instant; createdAt: Instant}
-// class auth.EmailRequest
-export interface EmailRequest {email: Email}
+export interface User {firstName: string; lastName: string; email: Email; avatarUrl?: URI; lastLoginAt?: Instant; lang: string; refreshToken?: string; role: Role; updatedAt?: Instant; id: Id<User>; name: string; createdAt: Instant}
 // class todos.Todo
-export interface Todo {completedAt?: Instant; id: Id<Todo>; item: string; createdAt: Instant}
+export interface Todo {item: string; completedAt?: Instant; id: Id<Todo>; createdAt: Instant}
 
 // klite.Id
 export type Id<T> = string & {_of?: T}

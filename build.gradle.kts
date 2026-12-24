@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-  fun klite(module: String) = "com.github.keksworks.klite:klite-$module:2.1.6"
+  fun klite(module: String) = "com.github.keksworks.klite:klite-$module:2.2.0"
   implementation(klite("server"))
   implementation(klite("json"))
   implementation(klite("i18n"))
@@ -55,7 +55,7 @@ tasks.test {
 
 tasks.withType<KotlinCompile> {
   compilerOptions {
-    freeCompilerArgs.add("-Xreturn-value-checker=check")
+    freeCompilerArgs.addAll("-Xcompanion-blocks", "-Xreturn-value-checker=check")
   }
   if (System.getProperty("user.name") != "root") finalizedBy("types.ts")
 }
